@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Staff Tracker</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:       #f7f6f2;
+  --surface:  #ffffff;
+  --surface2: #f0efe9;
+  --border:   #e2e0d8;
+  --text:     #1a1916;
+  --text2:    #6b6960;
+  --text3:    #a8a69e;
+  --abel:     #0f4c35;
+  --abel-bg:  #dff2e9;
+  --galina:   #3a1f6e;
+  --galina-bg:#ece8f9;
+  --plus:     #1a4d1a;
+  --plus-bg:  #e2f2d8;
+  --minus:    #6b1a1a;
+  --minus-bg: #f9e2e2;
+  --warn:     #5c3a00;
+  --warn-bg:  #fdf0d5;
+  --mono:     'DM Mono', monospace;
+  --sans:     'DM Sans', sans-serif;
+  --r:        6px;
+  --r-lg:     12px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:       #141412;
+    --surface:  #1e1d1a;
+    --surface2: #252420;
+    --border:   #2e2d28;
+    --text:     #e8e5dc;
+    --text2:    #9a9890;
+    --text3:    #5a5850;
+    --abel:     #7dd4a8;
+    --abel-bg:  #0a2e1e;
+    --galina:   #b8a4f0;
+    --galina-bg:#1e1535;
+    --plus:     #90c878;
+    --plus-bg:  #122010;
+    --minus:    #f09090;
+    --minus-bg: #2a1010;
+    --warn:     #f0c060;
+    --warn-bg:  #2a1e05;
+  }
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--sans); background: var(--bg); color: var(--text); min-height: 100vh; }
+.page { max-width: 540px; margin: 0 auto; padding: 24px 16px 48px; }
+
+/* login */
+.login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
+.login-box { width: 100%; max-width: 360px; }
+.login-eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; color: var(--text3); text-transform: uppercase; margin-bottom: 24px; }
+.login-box h1 { font-size: 28px; font-weight: 300; margin-bottom: 6px; }
+.login-box h1 b { font-weight: 500; }
+.login-box p { font-size: 13px; color: var(--text2); margin-bottom: 28px; line-height: 1.6; }
+.field { margin-bottom: 12px; }
+.field label { display: block; font-size: 11px; font-family: var(--mono); letter-spacing: .08em; color: var(--text3); text-transform: uppercase; margin-bottom: 5px; }
+.field input { width: 100%; padding: 10px 12px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); font-family: var(--mono); font-size: 13px; color: var(--text); outline: none; transition: border-color .15s; }
+.field input:focus { border-color: var(--text2); }
+.login-err { font-size: 12px; color: var(--minus); margin-bottom: 10px; min-height: 16px; font-family: var(--mono); }
+
+/* buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; padding: 9px 18px; font-family: var(--sans); font-size: 13px; font-weight: 500; border-radius: var(--r); border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; transition: background .12s, transform .1s; white-space: nowrap; }
+.btn:hover { background: var(--surface2); }
+.btn:active { transform: scale(.98); }
+.btn-dark { background: var(--text); color: var(--bg); border-color: var(--text); }
+.btn-dark:hover { opacity: .85; background: var(--text); }
+.btn-sm { padding: 5px 12px; font-size: 12px; }
+.btn-full { width: 100%; }
+.btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+
+/* header */
+.header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+.header h2 { font-size: 22px; font-weight: 300; }
+.header h2 b { font-weight: 500; }
+.header-sub { font-size: 11px; font-family: var(--mono); color: var(--text3); text-transform: uppercase; letter-spacing: .08em; margin-top: 2px; }
+.nav { display: flex; gap: 6px; align-items: center; }
+.signout { font-size: 11px; font-family: var(--mono); color: var(--text3); background: none; border: none; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.signout:hover { color: var(--text2); }
+
+/* metrics */
+.metrics { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 16px; }
+@media (max-width: 420px) { .metrics { grid-template-columns: 1fr 1fr; } }
+.metric { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 14px; }
+.metric.warn { background: var(--warn-bg); border-color: transparent; }
+.metric-lbl { font-size: 10px; font-family: var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--text3); margin-bottom: 6px; }
+.metric.warn .metric-lbl { color: var(--warn); opacity: .7; }
+.metric-val { font-size: 24px; font-weight: 500; font-family: var(--mono); line-height: 1; }
+.metric.warn .metric-val { color: var(--warn); }
+.metric-sub { font-size: 11px; color: var(--text3); margin-top: 4px; font-family: var(--mono); }
+.metric-adj { font-size: 12px; font-family: var(--mono); font-weight: 500; margin-top: 3px; }
+
+/* card */
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 16px 18px; margin-bottom: 12px; }
+.card-title { font-size: 10px; font-family: var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--text3); margin-bottom: 12px; }
+
+/* baseline */
+.baseline { font-size: 13px; color: var(--text2); line-height: 2; font-family: var(--mono); }
+.baseline b { color: var(--text); font-weight: 500; }
+
+/* form */
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+@media (max-width: 400px) { .form-row { grid-template-columns: 1fr; } }
+.form-input { width: 100%; padding: 9px 11px; background: var(--surface2); border: 1px solid var(--border); border-radius: var(--r); font-family: var(--sans); font-size: 13px; color: var(--text); outline: none; transition: border-color .15s; appearance: none; }
+.form-input:focus { border-color: var(--text2); }
+.extra-row { display: none; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 13px; color: var(--text2); }
+.extra-row input { width: 70px; padding: 7px 10px; background: var(--surface2); border: 1px solid var(--border); border-radius: var(--r); font-family: var(--mono); font-size: 13px; color: var(--text); outline: none; }
+.form-hint { font-size: 12px; color: var(--text3); margin-top: 8px; line-height: 1.5; }
+.form-err { font-size: 12px; color: var(--minus); margin-top: 6px; display: none; font-family: var(--mono); }
+
+/* entries */
+.entry { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: var(--r); background: var(--surface2); margin-bottom: 4px; }
+.entry-date { font-family: var(--mono); font-size: 11px; color: var(--text3); min-width: 90px; }
+.entry-badges { display: flex; gap: 4px; align-items: center; flex: 1; }
+.entry-lbl { font-size: 12px; color: var(--text2); }
+.del-btn { background: none; border: none; color: var(--text3); cursor: pointer; font-size: 18px; line-height: 1; padding: 0 2px; margin-left: auto; flex-shrink: 0; transition: color .1s; }
+.del-btn:hover { color: var(--minus); }
+
+/* badge */
+.badge { font-size: 10px; font-family: var(--mono); padding: 2px 7px; border-radius: 3px; font-weight: 500; }
+.b-abel   { background: var(--abel-bg);   color: var(--abel); }
+.b-galina { background: var(--galina-bg); color: var(--galina); }
+.b-plus   { background: var(--plus-bg);   color: var(--plus); }
+.b-minus  { background: var(--minus-bg);  color: var(--minus); }
+
+/* report */
+.rrow { display: flex; justify-content: space-between; padding: 5px 0; font-size: 14px; border-bottom: 1px solid var(--border); }
+.rrow:last-of-type { border-bottom: none; }
+.rrow.sub { color: var(--text2); font-size: 13px; }
+.rrow.sub .am { color: var(--minus); font-family: var(--mono); }
+.rrow.sub .ap { color: var(--plus);  font-family: var(--mono); }
+.rrow.st  { font-weight: 500; }
+.rrow.grand { font-size: 17px; font-weight: 500; padding-top: 12px; margin-top: 4px; border-top: 2px solid var(--border); border-bottom: none; }
+.rrow .mo { font-family: var(--mono); }
+.divider { height: 1px; background: var(--border); margin: 10px 0; }
+.empty  { text-align: center; color: var(--text3); font-size: 13px; padding: 16px 0; font-family: var(--mono); }
+.loading { text-align: center; color: var(--text3); font-size: 12px; font-family: var(--mono); padding: 12px 0; }
+</style>
+</head>
+<body>
+
+<div class="login-wrap" id="login-screen">
+  <div class="login-box">
+    <p class="login-eyebrow">Staff Tracker</p>
+    <h1>Sign <b>in</b></h1>
+    <p>Shared access for you and your wife.</p>
+    <div class="field"><label>Email</label><input type="email" id="l-email" placeholder="shared@email.com" autocomplete="email"></div>
+    <div class="field"><label>Password</label><input type="password" id="l-pass" placeholder="••••••••" autocomplete="current-password"></div>
+    <div class="login-err" id="l-err"></div>
+    <button class="btn btn-dark btn-full" id="l-btn" onclick="doLogin()">Sign in</button>
+  </div>
+</div>
+
+<div class="page" id="app-screen" style="display:none">
+  <div class="header">
+    <div>
+      <h2 id="month-title"></h2>
+      <div class="header-sub">exceptions tracker</div>
+    </div>
+    <div class="nav">
+      <button class="btn btn-sm" onclick="changeMonth(-1)">←</button>
+      <button class="btn btn-sm" onclick="changeMonth(1)">→</button>
+      <button class="signout" onclick="doSignOut()">sign out</button>
+    </div>
+  </div>
+
+  <div class="metrics">
+    <div class="metric">
+      <div class="metric-lbl">Abel</div>
+      <div class="metric-val" id="m-abel">€0</div>
+      <div class="metric-sub" id="m-abel-sub"></div>
+      <div class="metric-adj" id="m-abel-adj"></div>
+    </div>
+    <div class="metric">
+      <div class="metric-lbl">Galina</div>
+      <div class="metric-val" id="m-galina">€0</div>
+      <div class="metric-sub" id="m-galina-sub"></div>
+      <div class="metric-adj" id="m-galina-adj"></div>
+    </div>
+    <div class="metric warn">
+      <div class="metric-lbl">Total</div>
+      <div class="metric-val" id="m-grand">€0</div>
+      <div class="metric-sub" id="m-exc"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Baseline</div>
+    <div class="baseline" id="baseline"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Log exception</div>
+    <div class="form-row">
+      <input type="date" class="form-input" id="f-date">
+      <select class="form-input" id="f-type" onchange="onTypeChange()">
+        <optgroup label="Abel">
+          <option value="abel-sick">Abel sick / no walk (−€15)</option>
+          <option value="abel-double">Abel walked 2× (+€10)</option>
+        </optgroup>
+        <optgroup label="Galina">
+          <option value="galina-sick">Galina skipped (−€20)</option>
+          <option value="galina-extra">Galina extra hours (+€10/h)</option>
+        </optgroup>
+      </select>
+    </div>
+    <div class="extra-row" id="extra-row">
+      <span>Extra hours:</span>
+      <input type="number" id="f-hours" min="0.5" max="8" step="0.5" value="1" oninput="updateCost()">
+      <span id="f-cost" style="font-family:var(--mono);color:var(--text3)">+€10</span>
+    </div>
+    <button class="btn btn-dark" id="add-btn" onclick="addEntry()">Add exception</button>
+    <div class="form-err" id="f-err"></div>
+    <div class="form-hint" id="f-hint">Abel didn't come — subtract one day's fee.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Exceptions this month</div>
+    <div id="entry-list"><div class="loading">loading...</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Month-end report</div>
+    <div id="report"></div>
+    <div style="margin-top:14px">
+      <button class="btn btn-sm" onclick="copyReport()">Copy report</button>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+const sb = createClient(
+  'https://vdtquyrxwzruffaevmls.supabase.co',
+  'sb_publishable_iALPdK6VC3hC2cQl7pY-sQ_rJtZk0_u'
+);
+
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+let cY, cM, entries = [];
+
+async function checkSession() {
+  const { data: { session } } = await sb.auth.getSession();
+  session ? showApp() : showLogin();
+}
+
+window.doLogin = async function() {
+  const email = document.getElementById('l-email').value.trim();
+  const pass  = document.getElementById('l-pass').value;
+  const btn   = document.getElementById('l-btn');
+  const err   = document.getElementById('l-err');
+  err.textContent = '';
+  if (!email || !pass) { err.textContent = 'Enter email and password.'; return; }
+  btn.disabled = true; btn.textContent = 'Signing in...';
+  const { error } = await sb.auth.signInWithPassword({ email, password: pass });
+  btn.disabled = false; btn.textContent = 'Sign in';
+  if (error) { err.textContent = error.message; return; }
+  showApp();
+};
+
+window.doSignOut = async function() {
+  await sb.auth.signOut();
+  document.getElementById('app-screen').style.display = 'none';
+  document.getElementById('login-screen').style.display = 'flex';
+};
+
+document.getElementById('l-pass').addEventListener('keydown', e => { if (e.key === 'Enter') window.doLogin(); });
+
+function showLogin() {
+  document.getElementById('login-screen').style.display = 'flex';
+  document.getElementById('app-screen').style.display = 'none';
+}
+function showApp() {
+  document.getElementById('login-screen').style.display = 'none';
+  document.getElementById('app-screen').style.display = 'block';
+  const t = new Date();
+  cY = t.getFullYear(); cM = t.getMonth();
+  document.getElementById('f-date').value = t.toISOString().split('T')[0];
+  loadAndRender();
+}
+
+function daysInMonth(y, m) { return new Date(y, m + 1, 0).getDate(); }
+function galDays(y, m) {
+  let n = 0;
+  for (let d = 1; d <= daysInMonth(y, m); d++) {
+    const dow = new Date(y, m, d).getDay();
+    if (dow === 1 || dow === 3 || dow === 5) n++;
+  }
+  return n;
+}
+function pad(n) { return String(n).padStart(2, '0'); }
+function monthStart() { return `${cY}-${pad(cM+1)}-01`; }
+function monthEnd()   { return `${cY}-${pad(cM+1)}-${pad(daysInMonth(cY,cM))}`; }
+function fmtDate(ds)  { return new Date(ds+'T12:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}); }
+
+function entryAmt(e) {
+  if (e.type==='abel-sick')    return -15;
+  if (e.type==='abel-double')  return 10;
+  if (e.type==='galina-sick')  return -20;
+  if (e.type==='galina-extra') return Math.round((parseFloat(e.hours)||1)*10);
+  return 0;
+}
+function entryLbl(e) {
+  return {'abel-sick':'Abel sick','abel-double':'Abel 2nd walk','galina-sick':'Galina skipped','galina-extra':`Galina +${e.hours||1}h`}[e.type]||e.type;
+}
+
+async function loadEntries() {
+  const { data, error } = await sb.from('exceptions')
+    .select('*')
+    .gte('date', monthStart())
+    .lte('date', monthEnd())
+    .order('date', { ascending: true });
+  if (error) { console.error(error); return []; }
+  return data || [];
+}
+
+async function loadAndRender() {
+  document.getElementById('entry-list').innerHTML = '<div class="loading">loading...</div>';
+  entries = await loadEntries();
+  render();
+}
+
+window.onTypeChange = function() {
+  const t = document.getElementById('f-type').value;
+  document.getElementById('f-hint').textContent = {
+    'abel-sick':    "Abel didn't come — subtract one day's fee.",
+    'abel-double':  'Abel walked twice — add €10 on top of the usual €15.',
+    'galina-sick':  'Galina skipped — subtract this visit.',
+    'galina-extra': 'Galina stayed longer — log extra hours at €10/h.'
+  }[t] || '';
+  document.getElementById('extra-row').style.display = t === 'galina-extra' ? 'flex' : 'none';
+  document.getElementById('f-err').style.display = 'none';
+};
+
+window.updateCost = function() {
+  const v = parseFloat(document.getElementById('f-hours').value) || 1;
+  document.getElementById('f-cost').textContent = '+€' + Math.round(v * 10);
+};
+
+window.addEntry = async function() {
+  document.getElementById('f-err').style.display = 'none';
+  const dateVal = document.getElementById('f-date').value;
+  const type    = document.getElementById('f-type').value;
+  if (!dateVal) { showErr('Please pick a date.'); return; }
+  const [eY, eM] = dateVal.split('-').map(Number);
+  if (eY !== cY || eM - 1 !== cM) {
+    showErr(`Date is in ${MONTHS[eM-1]} ${eY} — viewing ${MONTHS[cM]} ${cY}.`);
+    return;
+  }
+  const row = { date: dateVal, type };
+  if (type === 'galina-extra') row.hours = parseFloat(document.getElementById('f-hours').value) || 1;
+  const btn = document.getElementById('add-btn');
+  btn.disabled = true; btn.textContent = 'Saving...';
+  const { error } = await sb.from('exceptions').insert(row);
+  btn.disabled = false; btn.textContent = 'Add exception';
+  if (error) { showErr(error.message); return; }
+  await loadAndRender();
+};
+
+window.removeEntry = async function(id) {
+  if (!confirm('Remove this entry?')) return;
+  await sb.from('exceptions').delete().eq('id', id);
+  await loadAndRender();
+};
+
+window.changeMonth = function(d) {
+  cM += d;
+  if (cM < 0)  { cM = 11; cY--; }
+  if (cM > 11) { cM = 0;  cY++; }
+  loadAndRender();
+};
+
+function showErr(msg) {
+  const el = document.getElementById('f-err');
+  el.textContent = msg; el.style.display = 'block';
+}
+
+function adjHtml(adj) {
+  if (adj === 0) return `<span style="color:var(--text3);font-size:11px">no changes</span>`;
+  return adj > 0
+    ? `<span style="color:var(--plus);font-family:var(--mono)">+€${adj}</span>`
+    : `<span style="color:var(--minus);font-family:var(--mono)">−€${Math.abs(adj)}</span>`;
+}
+
+function render() {
+  document.getElementById('month-title').innerHTML = `<b>${MONTHS[cM]}</b> ${cY}`;
+
+  const days = daysInMonth(cY, cM);
+  const gd   = galDays(cY, cM);
+  const ab   = days * 15;
+  const gb   = gd * 20;
+
+  let aa = 0, ga = 0, aSick = 0, aDbl = 0, gSick = 0, gExH = 0;
+  entries.forEach(e => {
+    const amt = entryAmt(e);
+    if (e.type.startsWith('abel')) aa += amt; else ga += amt;
+    if (e.type==='abel-sick')    aSick++;
+    if (e.type==='abel-double')  aDbl++;
+    if (e.type==='galina-sick')  gSick++;
+    if (e.type==='galina-extra') gExH += parseFloat(e.hours)||1;
+  });
+
+  const at = ab + aa, gt = gb + ga, grand = at + gt;
+
+  document.getElementById('m-abel').textContent    = '€' + at;
+  document.getElementById('m-galina').textContent  = '€' + gt;
+  document.getElementById('m-grand').textContent   = '€' + grand;
+  document.getElementById('m-abel-sub').textContent   = 'base €' + ab;
+  document.getElementById('m-galina-sub').textContent = 'base €' + gb;
+  document.getElementById('m-exc').textContent = entries.length + ' exception' + (entries.length!==1?'s':'');
+  document.getElementById('m-abel-adj').innerHTML   = adjHtml(aa);
+  document.getElementById('m-galina-adj').innerHTML = adjHtml(ga);
+
+  document.getElementById('baseline').innerHTML =
+    `<b>Abel</b> — 1 walk/day · ${days} days × €15 = <b>€${ab}</b><br>` +
+    `<b>Galina</b> — Mon/Wed/Fri, 2h · ${gd} visits × €20 = <b>€${gb}</b>`;
+
+  const listEl = document.getElementById('entry-list');
+  if (!entries.length) {
+    listEl.innerHTML = '<div class="empty">no exceptions — full baseline applies</div>';
+  } else {
+    listEl.innerHTML = entries.map(e => {
+      const amt = entryAmt(e), isA = e.type.startsWith('abel');
+      const ab2 = amt>0?`<span class="badge b-plus">+€${amt}</span>`:`<span class="badge b-minus">−€${Math.abs(amt)}</span>`;
+      const nb  = `<span class="badge ${isA?'b-abel':'b-galina'}">${isA?'Abel':'Galina'}</span>`;
+      return `<div class="entry">
+        <span class="entry-date">${fmtDate(e.date)}</span>
+        <span class="entry-badges">${nb}${ab2}</span>
+        <span class="entry-lbl">${entryLbl(e)}</span>
+        <button class="del-btn" onclick="removeEntry('${e.id}')">×</button>
+      </div>`;
+    }).join('');
+  }
+
+  let r = '';
+  r += `<div class="rrow"><span>Abel — ${days} days × €15</span><span class="mo">€${ab}</span></div>`;
+  if (aSick) r += `<div class="rrow sub"><span>Sick days (${aSick} × −€15)</span><span class="am">−€${aSick*15}</span></div>`;
+  if (aDbl)  r += `<div class="rrow sub"><span>Double walks (${aDbl} × +€10)</span><span class="ap">+€${aDbl*10}</span></div>`;
+  r += `<div class="rrow st"><span>Abel total</span><span class="mo">€${at}</span></div>`;
+  r += `<div class="divider"></div>`;
+  r += `<div class="rrow"><span>Galina — ${gd} visits × €20</span><span class="mo">€${gb}</span></div>`;
+  if (gSick) r += `<div class="rrow sub"><span>Skipped (${gSick} × −€20)</span><span class="am">−€${gSick*20}</span></div>`;
+  if (gExH)  r += `<div class="rrow sub"><span>Extra hours (${gExH}h × €10)</span><span class="ap">+€${Math.round(gExH*10)}</span></div>`;
+  r += `<div class="rrow st"><span>Galina total</span><span class="mo">€${gt}</span></div>`;
+  r += `<div class="rrow grand"><span>Total owed — ${MONTHS[cM]} ${cY}</span><span class="mo">€${grand}</span></div>`;
+  document.getElementById('report').innerHTML = r;
+
+  window._report =
+    `Staff payment — ${MONTHS[cM]} ${cY}\n\n` +
+    `ABEL\n${days} days × €15 = €${ab}` +
+    (aSick ? `\nSick days (${aSick} × −€15) = −€${aSick*15}` : '') +
+    (aDbl  ? `\nDouble walks (${aDbl} × +€10) = +€${aDbl*10}` : '') +
+    `\nTotal: €${at}\n\n` +
+    `GALINA\n${gd} visits × €20 = €${gb}` +
+    (gSick ? `\nSkipped (${gSick} × −€20) = −€${gSick*20}` : '') +
+    (gExH  ? `\nExtra hours (${gExH}h × €10) = +€${Math.round(gExH*10)}` : '') +
+    `\nTotal: €${gt}\n\nGRAND TOTAL: €${grand}`;
+}
+
+window.copyReport = function() {
+  navigator.clipboard.writeText(window._report||'').then(() => {
+    const b = event.target, o = b.textContent;
+    b.textContent = 'Copied!';
+    setTimeout(() => b.textContent = o, 2000);
+  });
+};
+
+checkSession();
+</script>
+</body>
+</html>
