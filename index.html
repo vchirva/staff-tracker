@@ -7,142 +7,100 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg:       #f7f6f2;
-  --surface:  #ffffff;
-  --surface2: #f0efe9;
-  --border:   #e2e0d8;
-  --text:     #1a1916;
-  --text2:    #6b6960;
-  --text3:    #a8a69e;
-  --abel:     #0f4c35;
-  --abel-bg:  #dff2e9;
-  --galina:   #3a1f6e;
-  --galina-bg:#ece8f9;
-  --plus:     #1a4d1a;
-  --plus-bg:  #e2f2d8;
-  --minus:    #6b1a1a;
-  --minus-bg: #f9e2e2;
-  --warn:     #5c3a00;
-  --warn-bg:  #fdf0d5;
-  --mono:     'DM Mono', monospace;
-  --sans:     'DM Sans', sans-serif;
-  --r:        6px;
-  --r-lg:     12px;
+  --bg:#f7f6f2;--surface:#ffffff;--surface2:#f0efe9;--border:#e2e0d8;
+  --text:#1a1916;--text2:#6b6960;--text3:#a8a69e;
+  --abel:#0f4c35;--abel-bg:#dff2e9;--galina:#3a1f6e;--galina-bg:#ece8f9;
+  --plus:#1a4d1a;--plus-bg:#e2f2d8;--minus:#6b1a1a;--minus-bg:#f9e2e2;
+  --warn:#5c3a00;--warn-bg:#fdf0d5;--buy:#1a3a5c;--buy-bg:#ddeeff;
+  --mono:'DM Mono',monospace;--sans:'DM Sans',sans-serif;--r:6px;--r-lg:12px;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg:       #141412;
-    --surface:  #1e1d1a;
-    --surface2: #252420;
-    --border:   #2e2d28;
-    --text:     #e8e5dc;
-    --text2:    #9a9890;
-    --text3:    #5a5850;
-    --abel:     #7dd4a8;
-    --abel-bg:  #0a2e1e;
-    --galina:   #b8a4f0;
-    --galina-bg:#1e1535;
-    --plus:     #90c878;
-    --plus-bg:  #122010;
-    --minus:    #f09090;
-    --minus-bg: #2a1010;
-    --warn:     #f0c060;
-    --warn-bg:  #2a1e05;
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#141412;--surface:#1e1d1a;--surface2:#252420;--border:#2e2d28;
+    --text:#e8e5dc;--text2:#9a9890;--text3:#5a5850;
+    --abel:#7dd4a8;--abel-bg:#0a2e1e;--galina:#b8a4f0;--galina-bg:#1e1535;
+    --plus:#90c878;--plus-bg:#122010;--minus:#f09090;--minus-bg:#2a1010;
+    --warn:#f0c060;--warn-bg:#2a1e05;--buy:#7ab8f5;--buy-bg:#0a1e35;
   }
 }
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: var(--sans); background: var(--bg); color: var(--text); min-height: 100vh; }
-.page { max-width: 540px; margin: 0 auto; padding: 24px 16px 48px; }
-
-/* login */
-.login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
-.login-box { width: 100%; max-width: 360px; }
-.login-eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; color: var(--text3); text-transform: uppercase; margin-bottom: 24px; }
-.login-box h1 { font-size: 28px; font-weight: 300; margin-bottom: 6px; }
-.login-box h1 b { font-weight: 500; }
-.login-box p { font-size: 13px; color: var(--text2); margin-bottom: 28px; line-height: 1.6; }
-.field { margin-bottom: 12px; }
-.field label { display: block; font-size: 11px; font-family: var(--mono); letter-spacing: .08em; color: var(--text3); text-transform: uppercase; margin-bottom: 5px; }
-.field input { width: 100%; padding: 10px 12px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); font-family: var(--mono); font-size: 13px; color: var(--text); outline: none; transition: border-color .15s; }
-.field input:focus { border-color: var(--text2); }
-.login-err { font-size: 12px; color: var(--minus); margin-bottom: 10px; min-height: 16px; font-family: var(--mono); }
-
-/* buttons */
-.btn { display: inline-flex; align-items: center; justify-content: center; padding: 9px 18px; font-family: var(--sans); font-size: 13px; font-weight: 500; border-radius: var(--r); border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; transition: background .12s, transform .1s; white-space: nowrap; }
-.btn:hover { background: var(--surface2); }
-.btn:active { transform: scale(.98); }
-.btn-dark { background: var(--text); color: var(--bg); border-color: var(--text); }
-.btn-dark:hover { opacity: .85; background: var(--text); }
-.btn-sm { padding: 5px 12px; font-size: 12px; }
-.btn-full { width: 100%; }
-.btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
-
-/* header */
-.header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
-.header h2 { font-size: 22px; font-weight: 300; }
-.header h2 b { font-weight: 500; }
-.header-sub { font-size: 11px; font-family: var(--mono); color: var(--text3); text-transform: uppercase; letter-spacing: .08em; margin-top: 2px; }
-.nav { display: flex; gap: 6px; align-items: center; }
-.signout { font-size: 11px; font-family: var(--mono); color: var(--text3); background: none; border: none; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
-.signout:hover { color: var(--text2); }
-
-/* metrics */
-.metrics { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 16px; }
-@media (max-width: 420px) { .metrics { grid-template-columns: 1fr 1fr; } }
-.metric { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 14px; }
-.metric.warn { background: var(--warn-bg); border-color: transparent; }
-.metric-lbl { font-size: 10px; font-family: var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--text3); margin-bottom: 6px; }
-.metric.warn .metric-lbl { color: var(--warn); opacity: .7; }
-.metric-val { font-size: 24px; font-weight: 500; font-family: var(--mono); line-height: 1; }
-.metric.warn .metric-val { color: var(--warn); }
-.metric-sub { font-size: 11px; color: var(--text3); margin-top: 4px; font-family: var(--mono); }
-.metric-adj { font-size: 12px; font-family: var(--mono); font-weight: 500; margin-top: 3px; }
-
-/* card */
-.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 16px 18px; margin-bottom: 12px; }
-.card-title { font-size: 10px; font-family: var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--text3); margin-bottom: 12px; }
-
-/* baseline */
-.baseline { font-size: 13px; color: var(--text2); line-height: 2; font-family: var(--mono); }
-.baseline b { color: var(--text); font-weight: 500; }
-
-/* form */
-.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
-@media (max-width: 400px) { .form-row { grid-template-columns: 1fr; } }
-.form-input { width: 100%; padding: 9px 11px; background: var(--surface2); border: 1px solid var(--border); border-radius: var(--r); font-family: var(--sans); font-size: 13px; color: var(--text); outline: none; transition: border-color .15s; appearance: none; }
-.form-input:focus { border-color: var(--text2); }
-.extra-row { display: none; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 13px; color: var(--text2); }
-.extra-row input { width: 70px; padding: 7px 10px; background: var(--surface2); border: 1px solid var(--border); border-radius: var(--r); font-family: var(--mono); font-size: 13px; color: var(--text); outline: none; }
-.form-hint { font-size: 12px; color: var(--text3); margin-top: 8px; line-height: 1.5; }
-.form-err { font-size: 12px; color: var(--minus); margin-top: 6px; display: none; font-family: var(--mono); }
-
-/* entries */
-.entry { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: var(--r); background: var(--surface2); margin-bottom: 4px; }
-.entry-date { font-family: var(--mono); font-size: 11px; color: var(--text3); min-width: 90px; }
-.entry-badges { display: flex; gap: 4px; align-items: center; flex: 1; }
-.entry-lbl { font-size: 12px; color: var(--text2); }
-.del-btn { background: none; border: none; color: var(--text3); cursor: pointer; font-size: 18px; line-height: 1; padding: 0 2px; margin-left: auto; flex-shrink: 0; transition: color .1s; }
-.del-btn:hover { color: var(--minus); }
-
-/* badge */
-.badge { font-size: 10px; font-family: var(--mono); padding: 2px 7px; border-radius: 3px; font-weight: 500; }
-.b-abel   { background: var(--abel-bg);   color: var(--abel); }
-.b-galina { background: var(--galina-bg); color: var(--galina); }
-.b-plus   { background: var(--plus-bg);   color: var(--plus); }
-.b-minus  { background: var(--minus-bg);  color: var(--minus); }
-
-/* report */
-.rrow { display: flex; justify-content: space-between; padding: 5px 0; font-size: 14px; border-bottom: 1px solid var(--border); }
-.rrow:last-of-type { border-bottom: none; }
-.rrow.sub { color: var(--text2); font-size: 13px; }
-.rrow.sub .am { color: var(--minus); font-family: var(--mono); }
-.rrow.sub .ap { color: var(--plus);  font-family: var(--mono); }
-.rrow.st  { font-weight: 500; }
-.rrow.grand { font-size: 17px; font-weight: 500; padding-top: 12px; margin-top: 4px; border-top: 2px solid var(--border); border-bottom: none; }
-.rrow .mo { font-family: var(--mono); }
-.divider { height: 1px; background: var(--border); margin: 10px 0; }
-.empty  { text-align: center; color: var(--text3); font-size: 13px; padding: 16px 0; font-family: var(--mono); }
-.loading { text-align: center; color: var(--text3); font-size: 12px; font-family: var(--mono); padding: 12px 0; }
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);min-height:100vh}
+.page{max-width:540px;margin:0 auto;padding:24px 16px 48px}
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.login-box{width:100%;max-width:360px}
+.login-eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--text3);text-transform:uppercase;margin-bottom:24px}
+.login-box h1{font-size:28px;font-weight:300;margin-bottom:6px}
+.login-box h1 b{font-weight:500}
+.login-box p{font-size:13px;color:var(--text2);margin-bottom:28px;line-height:1.6}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:11px;font-family:var(--mono);letter-spacing:.08em;color:var(--text3);text-transform:uppercase;margin-bottom:5px}
+.field input{width:100%;padding:10px 12px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);font-family:var(--mono);font-size:13px;color:var(--text);outline:none;transition:border-color .15s}
+.field input:focus{border-color:var(--text2)}
+.login-err{font-size:12px;color:var(--minus);margin-bottom:10px;min-height:16px;font-family:var(--mono)}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:9px 18px;font-family:var(--sans);font-size:13px;font-weight:500;border-radius:var(--r);border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;transition:background .12s,transform .1s;white-space:nowrap}
+.btn:hover{background:var(--surface2)}
+.btn:active{transform:scale(.98)}
+.btn-dark{background:var(--text);color:var(--bg);border-color:var(--text)}
+.btn-dark:hover{opacity:.85;background:var(--text)}
+.btn-sm{padding:5px 12px;font-size:12px}
+.btn-full{width:100%}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+.header h2{font-size:22px;font-weight:300}
+.header h2 b{font-weight:500}
+.header-sub{font-size:11px;font-family:var(--mono);color:var(--text3);text-transform:uppercase;letter-spacing:.08em;margin-top:2px}
+.nav{display:flex;gap:6px;align-items:center}
+.signout{font-size:11px;font-family:var(--mono);color:var(--text3);background:none;border:none;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.signout:hover{color:var(--text2)}
+.metrics{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:16px}
+@media(max-width:420px){.metrics{grid-template-columns:1fr 1fr}}
+.metric{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:14px}
+.metric.warn{background:var(--warn-bg);border-color:transparent}
+.metric-lbl{font-size:10px;font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--text3);margin-bottom:6px}
+.metric.warn .metric-lbl{color:var(--warn);opacity:.7}
+.metric-val{font-size:24px;font-weight:500;font-family:var(--mono);line-height:1}
+.metric.warn .metric-val{color:var(--warn)}
+.metric-sub{font-size:11px;color:var(--text3);margin-top:4px;font-family:var(--mono)}
+.metric-adj{font-size:12px;font-family:var(--mono);font-weight:500;margin-top:3px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:16px 18px;margin-bottom:12px}
+.card-title{font-size:10px;font-family:var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:12px}
+.baseline{font-size:13px;color:var(--text2);line-height:2;font-family:var(--mono)}
+.baseline b{color:var(--text);font-weight:500}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+@media(max-width:400px){.form-row{grid-template-columns:1fr}}
+.form-input{width:100%;padding:9px 11px;background:var(--surface2);border:1px solid var(--border);border-radius:var(--r);font-family:var(--sans);font-size:13px;color:var(--text);outline:none;transition:border-color .15s;appearance:none}
+.form-input:focus{border-color:var(--text2)}
+.extra-row{display:none;gap:8px;margin-bottom:8px;align-items:center;font-size:13px;color:var(--text2);flex-wrap:wrap}
+.extra-row input{padding:7px 10px;background:var(--surface2);border:1px solid var(--border);border-radius:var(--r);font-family:var(--mono);font-size:13px;color:var(--text);outline:none}
+.form-hint{font-size:12px;color:var(--text3);margin-top:8px;line-height:1.5}
+.form-err{font-size:12px;color:var(--minus);margin-top:6px;display:none;font-family:var(--mono)}
+.entry{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:var(--r);background:var(--surface2);margin-bottom:4px}
+.entry-date{font-family:var(--mono);font-size:11px;color:var(--text3);min-width:90px}
+.entry-badges{display:flex;gap:4px;align-items:center;flex:1;flex-wrap:wrap}
+.entry-lbl{font-size:12px;color:var(--text2)}
+.del-btn{background:none;border:none;color:var(--text3);cursor:pointer;font-size:18px;line-height:1;padding:0 2px;margin-left:auto;flex-shrink:0;transition:color .1s}
+.del-btn:hover{color:var(--minus)}
+.badge{font-size:10px;font-family:var(--mono);padding:2px 7px;border-radius:3px;font-weight:500}
+.b-abel{background:var(--abel-bg);color:var(--abel)}
+.b-galina{background:var(--galina-bg);color:var(--galina)}
+.b-plus{background:var(--plus-bg);color:var(--plus)}
+.b-minus{background:var(--minus-bg);color:var(--minus)}
+.b-buy{background:var(--buy-bg);color:var(--buy)}
+.rrow{display:flex;justify-content:space-between;padding:5px 0;font-size:14px;border-bottom:1px solid var(--border)}
+.rrow:last-of-type{border-bottom:none}
+.rrow.sub{color:var(--text2);font-size:13px}
+.rrow.sub .am{color:var(--minus);font-family:var(--mono)}
+.rrow.sub .ap{color:var(--plus);font-family:var(--mono)}
+.rrow.sub .ab{color:var(--buy);font-family:var(--mono)}
+.rrow.st{font-weight:500}
+.rrow.grand{font-size:17px;font-weight:500;padding-top:12px;margin-top:4px;border-top:2px solid var(--border);border-bottom:none}
+.rrow .mo{font-family:var(--mono)}
+.purchase-list{padding:4px 0 2px 12px}
+.purchase-item{font-size:12px;color:var(--text2);padding:1px 0}
+.purchase-item span{color:var(--buy);font-family:var(--mono)}
+.divider{height:1px;background:var(--border);margin:10px 0}
+.empty{text-align:center;color:var(--text3);font-size:13px;padding:16px 0;font-family:var(--mono)}
+.loading{text-align:center;color:var(--text3);font-size:12px;font-family:var(--mono);padding:12px 0}
 </style>
 </head>
 <body>
@@ -205,17 +163,23 @@ body { font-family: var(--sans); background: var(--bg); color: var(--text); min-
         <optgroup label="Abel">
           <option value="abel-sick">Abel sick / no walk (−€15)</option>
           <option value="abel-double">Abel walked 2× (+€10)</option>
+          <option value="abel-buy">Abel bought something</option>
         </optgroup>
         <optgroup label="Galina">
           <option value="galina-sick">Galina skipped (−€20)</option>
           <option value="galina-extra">Galina extra hours (+€10/h)</option>
+          <option value="galina-buy">Galina bought something</option>
         </optgroup>
       </select>
     </div>
-    <div class="extra-row" id="extra-row">
+    <div class="extra-row" id="extra-hours-row">
       <span>Extra hours:</span>
-      <input type="number" id="f-hours" min="0.5" max="8" step="0.5" value="1" oninput="updateCost()">
+      <input type="number" id="f-hours" min="0.5" max="8" step="0.5" value="1" oninput="updateCost()" style="width:70px">
       <span id="f-cost" style="font-family:var(--mono);color:var(--text3)">+€10</span>
+    </div>
+    <div class="extra-row" id="buy-row">
+      <input type="number" id="f-amount" min="0.01" step="0.01" placeholder="Amount €" style="width:110px">
+      <input type="text" id="f-desc" placeholder="Description (e.g. dog food)" style="flex:1;padding:7px 10px;background:var(--surface2);border:1px solid var(--border);border-radius:var(--r);font-family:var(--sans);font-size:13px;color:var(--text);outline:none">
     </div>
     <button class="btn btn-dark" id="add-btn" onclick="addEntry()">Add exception</button>
     <div class="form-err" id="f-err"></div>
@@ -304,20 +268,16 @@ function fmtDate(ds)  { return new Date(ds+'T12:00:00').toLocaleDateString('en-G
 function entryAmt(e) {
   if (e.type==='abel-sick')    return -15;
   if (e.type==='abel-double')  return 10;
+  if (e.type==='abel-buy')     return parseFloat(e.amount)||0;
   if (e.type==='galina-sick')  return -20;
   if (e.type==='galina-extra') return Math.round((parseFloat(e.hours)||1)*10);
+  if (e.type==='galina-buy')   return parseFloat(e.amount)||0;
   return 0;
-}
-function entryLbl(e) {
-  return {'abel-sick':'Abel sick','abel-double':'Abel 2nd walk','galina-sick':'Galina skipped','galina-extra':`Galina +${e.hours||1}h`}[e.type]||e.type;
 }
 
 async function loadEntries() {
   const { data, error } = await sb.from('exceptions')
-    .select('*')
-    .gte('date', monthStart())
-    .lte('date', monthEnd())
-    .order('date', { ascending: true });
+    .select('*').gte('date', monthStart()).lte('date', monthEnd()).order('date', { ascending: true });
   if (error) { console.error(error); return []; }
   return data || [];
 }
@@ -330,13 +290,17 @@ async function loadAndRender() {
 
 window.onTypeChange = function() {
   const t = document.getElementById('f-type').value;
-  document.getElementById('f-hint').textContent = {
+  const hints = {
     'abel-sick':    "Abel didn't come — subtract one day's fee.",
     'abel-double':  'Abel walked twice — add €10 on top of the usual €15.',
+    'abel-buy':     'Enter amount and description of what Abel bought.',
     'galina-sick':  'Galina skipped — subtract this visit.',
-    'galina-extra': 'Galina stayed longer — log extra hours at €10/h.'
-  }[t] || '';
-  document.getElementById('extra-row').style.display = t === 'galina-extra' ? 'flex' : 'none';
+    'galina-extra': 'Galina stayed longer — log extra hours at €10/h.',
+    'galina-buy':   'Enter amount and description of what Galina bought.',
+  };
+  document.getElementById('f-hint').textContent = hints[t] || '';
+  document.getElementById('extra-hours-row').style.display = t === 'galina-extra' ? 'flex' : 'none';
+  document.getElementById('buy-row').style.display = (t === 'abel-buy' || t === 'galina-buy') ? 'flex' : 'none';
   document.getElementById('f-err').style.display = 'none';
 };
 
@@ -352,16 +316,28 @@ window.addEntry = async function() {
   if (!dateVal) { showErr('Please pick a date.'); return; }
   const [eY, eM] = dateVal.split('-').map(Number);
   if (eY !== cY || eM - 1 !== cM) {
-    showErr(`Date is in ${MONTHS[eM-1]} ${eY} — viewing ${MONTHS[cM]} ${cY}.`);
-    return;
+    showErr(`Date is in ${MONTHS[eM-1]} ${eY} — viewing ${MONTHS[cM]} ${cY}.`); return;
   }
   const row = { date: dateVal, type };
-  if (type === 'galina-extra') row.hours = parseFloat(document.getElementById('f-hours').value) || 1;
+  if (type === 'galina-extra') {
+    row.hours = parseFloat(document.getElementById('f-hours').value) || 1;
+  }
+  if (type === 'abel-buy' || type === 'galina-buy') {
+    const amount = parseFloat(document.getElementById('f-amount').value);
+    const description = document.getElementById('f-desc').value.trim();
+    if (!amount || amount <= 0) { showErr('Enter a valid amount.'); return; }
+    if (!description) { showErr('Enter a description.'); return; }
+    row.amount = amount;
+    row.description = description;
+  }
   const btn = document.getElementById('add-btn');
   btn.disabled = true; btn.textContent = 'Saving...';
   const { error } = await sb.from('exceptions').insert(row);
   btn.disabled = false; btn.textContent = 'Add exception';
   if (error) { showErr(error.message); return; }
+  // clear buy fields
+  document.getElementById('f-amount').value = '';
+  document.getElementById('f-desc').value = '';
   await loadAndRender();
 };
 
@@ -386,8 +362,8 @@ function showErr(msg) {
 function adjHtml(adj) {
   if (adj === 0) return `<span style="color:var(--text3);font-size:11px">no changes</span>`;
   return adj > 0
-    ? `<span style="color:var(--plus);font-family:var(--mono)">+€${adj}</span>`
-    : `<span style="color:var(--minus);font-family:var(--mono)">−€${Math.abs(adj)}</span>`;
+    ? `<span style="color:var(--plus);font-family:var(--mono)">+€${adj.toFixed(2)}</span>`
+    : `<span style="color:var(--minus);font-family:var(--mono)">−€${Math.abs(adj).toFixed(2)}</span>`;
 }
 
 function render() {
@@ -398,21 +374,23 @@ function render() {
   const ab   = days * 15;
   const gb   = gd * 20;
 
-  let aa = 0, ga = 0, aSick = 0, aDbl = 0, gSick = 0, gExH = 0;
+  let aa=0, ga=0, aSick=0, aDbl=0, gSick=0, gExH=0;
+  const abelPurchases = [], galinaPurchases = [];
+
   entries.forEach(e => {
-    const amt = entryAmt(e);
-    if (e.type.startsWith('abel')) aa += amt; else ga += amt;
-    if (e.type==='abel-sick')    aSick++;
-    if (e.type==='abel-double')  aDbl++;
-    if (e.type==='galina-sick')  gSick++;
-    if (e.type==='galina-extra') gExH += parseFloat(e.hours)||1;
+    if      (e.type==='abel-sick')    { aa-=15; aSick++; }
+    else if (e.type==='abel-double')  { aa+=10; aDbl++; }
+    else if (e.type==='abel-buy')     { const a=parseFloat(e.amount)||0; aa+=a; abelPurchases.push({desc:e.description,amt:a}); }
+    else if (e.type==='galina-sick')  { ga-=20; gSick++; }
+    else if (e.type==='galina-extra') { const a=Math.round((parseFloat(e.hours)||1)*10); ga+=a; gExH+=parseFloat(e.hours)||1; }
+    else if (e.type==='galina-buy')   { const a=parseFloat(e.amount)||0; ga+=a; galinaPurchases.push({desc:e.description,amt:a}); }
   });
 
   const at = ab + aa, gt = gb + ga, grand = at + gt;
 
-  document.getElementById('m-abel').textContent    = '€' + at;
-  document.getElementById('m-galina').textContent  = '€' + gt;
-  document.getElementById('m-grand').textContent   = '€' + grand;
+  document.getElementById('m-abel').textContent    = '€' + at.toFixed(2);
+  document.getElementById('m-galina').textContent  = '€' + gt.toFixed(2);
+  document.getElementById('m-grand').textContent   = '€' + grand.toFixed(2);
   document.getElementById('m-abel-sub').textContent   = 'base €' + ab;
   document.getElementById('m-galina-sub').textContent = 'base €' + gb;
   document.getElementById('m-exc').textContent = entries.length + ' exception' + (entries.length!==1?'s':'');
@@ -428,41 +406,66 @@ function render() {
     listEl.innerHTML = '<div class="empty">no exceptions — full baseline applies</div>';
   } else {
     listEl.innerHTML = entries.map(e => {
-      const amt = entryAmt(e), isA = e.type.startsWith('abel');
-      const ab2 = amt>0?`<span class="badge b-plus">+€${amt}</span>`:`<span class="badge b-minus">−€${Math.abs(amt)}</span>`;
-      const nb  = `<span class="badge ${isA?'b-abel':'b-galina'}">${isA?'Abel':'Galina'}</span>`;
+      const isAbel = e.type.startsWith('abel');
+      const nb = `<span class="badge ${isAbel?'b-abel':'b-galina'}">${isAbel?'Abel':'Galina'}</span>`;
+      let amtBadge = '', lbl = '';
+      const amt = entryAmt(e);
+      if (e.type==='abel-buy' || e.type==='galina-buy') {
+        amtBadge = `<span class="badge b-buy">+€${amt.toFixed(2)}</span>`;
+        lbl = e.description || '';
+      } else if (amt > 0) {
+        amtBadge = `<span class="badge b-plus">+€${amt}</span>`;
+        lbl = e.type==='abel-double'?'2nd walk':e.type==='galina-extra'?`extra ${e.hours}h`:'';
+      } else {
+        amtBadge = `<span class="badge b-minus">−€${Math.abs(amt)}</span>`;
+        lbl = e.type==='abel-sick'?'sick':e.type==='galina-sick'?'skipped':'';
+      }
       return `<div class="entry">
         <span class="entry-date">${fmtDate(e.date)}</span>
-        <span class="entry-badges">${nb}${ab2}</span>
-        <span class="entry-lbl">${entryLbl(e)}</span>
+        <span class="entry-badges">${nb}${amtBadge}</span>
+        <span class="entry-lbl">${lbl}</span>
         <button class="del-btn" onclick="removeEntry('${e.id}')">×</button>
       </div>`;
     }).join('');
   }
 
+  // report
   let r = '';
   r += `<div class="rrow"><span>Abel — ${days} days × €15</span><span class="mo">€${ab}</span></div>`;
   if (aSick) r += `<div class="rrow sub"><span>Sick days (${aSick} × −€15)</span><span class="am">−€${aSick*15}</span></div>`;
   if (aDbl)  r += `<div class="rrow sub"><span>Double walks (${aDbl} × +€10)</span><span class="ap">+€${aDbl*10}</span></div>`;
-  r += `<div class="rrow st"><span>Abel total</span><span class="mo">€${at}</span></div>`;
+  if (abelPurchases.length) {
+    const total = abelPurchases.reduce((s,p)=>s+p.amt,0);
+    r += `<div class="rrow sub"><span>Purchases (+€${total.toFixed(2)})</span><span class="ab">+€${total.toFixed(2)}</span></div>`;
+    r += `<div class="purchase-list">` + abelPurchases.map(p=>`<div class="purchase-item">· ${p.desc} <span>€${p.amt.toFixed(2)}</span></div>`).join('') + `</div>`;
+  }
+  r += `<div class="rrow st"><span>Abel total</span><span class="mo">€${at.toFixed(2)}</span></div>`;
   r += `<div class="divider"></div>`;
   r += `<div class="rrow"><span>Galina — ${gd} visits × €20</span><span class="mo">€${gb}</span></div>`;
   if (gSick) r += `<div class="rrow sub"><span>Skipped (${gSick} × −€20)</span><span class="am">−€${gSick*20}</span></div>`;
   if (gExH)  r += `<div class="rrow sub"><span>Extra hours (${gExH}h × €10)</span><span class="ap">+€${Math.round(gExH*10)}</span></div>`;
-  r += `<div class="rrow st"><span>Galina total</span><span class="mo">€${gt}</span></div>`;
-  r += `<div class="rrow grand"><span>Total owed — ${MONTHS[cM]} ${cY}</span><span class="mo">€${grand}</span></div>`;
+  if (galinaPurchases.length) {
+    const total = galinaPurchases.reduce((s,p)=>s+p.amt,0);
+    r += `<div class="rrow sub"><span>Purchases (+€${total.toFixed(2)})</span><span class="ab">+€${total.toFixed(2)}</span></div>`;
+    r += `<div class="purchase-list">` + galinaPurchases.map(p=>`<div class="purchase-item">· ${p.desc} <span>€${p.amt.toFixed(2)}</span></div>`).join('') + `</div>`;
+  }
+  r += `<div class="rrow st"><span>Galina total</span><span class="mo">€${gt.toFixed(2)}</span></div>`;
+  r += `<div class="rrow grand"><span>Total owed — ${MONTHS[cM]} ${cY}</span><span class="mo">€${grand.toFixed(2)}</span></div>`;
   document.getElementById('report').innerHTML = r;
 
+  // copy text
   window._report =
     `Staff payment — ${MONTHS[cM]} ${cY}\n\n` +
     `ABEL\n${days} days × €15 = €${ab}` +
-    (aSick ? `\nSick days (${aSick} × −€15) = −€${aSick*15}` : '') +
-    (aDbl  ? `\nDouble walks (${aDbl} × +€10) = +€${aDbl*10}` : '') +
-    `\nTotal: €${at}\n\n` +
+    (aSick?`\nSick (${aSick} × −€15) = −€${aSick*15}`:'') +
+    (aDbl?`\nDouble walks (${aDbl} × +€10) = +€${aDbl*10}`:'') +
+    (abelPurchases.length?`\nPurchases:\n`+abelPurchases.map(p=>`  · ${p.desc} €${p.amt.toFixed(2)}`).join('\n'):'') +
+    `\nTotal: €${at.toFixed(2)}\n\n` +
     `GALINA\n${gd} visits × €20 = €${gb}` +
-    (gSick ? `\nSkipped (${gSick} × −€20) = −€${gSick*20}` : '') +
-    (gExH  ? `\nExtra hours (${gExH}h × €10) = +€${Math.round(gExH*10)}` : '') +
-    `\nTotal: €${gt}\n\nGRAND TOTAL: €${grand}`;
+    (gSick?`\nSkipped (${gSick} × −€20) = −€${gSick*20}`:'') +
+    (gExH?`\nExtra hours (${gExH}h × €10) = +€${Math.round(gExH*10)}`:'') +
+    (galinaPurchases.length?`\nPurchases:\n`+galinaPurchases.map(p=>`  · ${p.desc} €${p.amt.toFixed(2)}`).join('\n'):'') +
+    `\nTotal: €${gt.toFixed(2)}\n\nGRAND TOTAL: €${grand.toFixed(2)}`;
 }
 
 window.copyReport = function() {
